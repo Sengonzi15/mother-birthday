@@ -1,0 +1,885 @@
+:root {
+  --bg-gradient: linear-gradient(135deg, #fff5f8 0%, #f0f9ff 50%, #fdf2f8 100%);
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-solid: #ffffff;
+  --pink-soft: #fce7f3;
+  --pink-medium: #f9a8d4;
+  --pink-accent: #ec4899;
+  --blue-soft: #e0f2fe;
+  --blue-medium: #7dd3fc;
+  --blue-accent: #0284c7;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-light: rgba(236, 72, 153, 0.18);
+  --border-blue: rgba(2, 132, 199, 0.18);
+  --shadow-soft: 0 12px 32px rgba(148, 163, 184, 0.16);
+  --shadow-hover: 0 18px 40px rgba(236, 72, 153, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+/* AmbientFX Canvases */
+#sparkle-canvas,
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ==========================================
+   WELCOME INVITATION OVERLAY
+   ========================================== */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ffe4e6 0%, #e0f2fe 100%);
+  z-index: 1200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  transition: opacity 0.75s ease, visibility 0.75s ease, transform 0.75s ease;
+}
+
+.welcome-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.envelope-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 2px solid #ffffff;
+  border-radius: 28px;
+  padding: 3rem 2.25rem;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(2, 132, 199, 0.14), 0 8px 24px rgba(236, 72, 153, 0.12);
+  animation: floatCard 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes floatCard {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-10px); }
+}
+
+.envelope-seal {
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-soft), var(--blue-soft));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.18);
+}
+
+.invite-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--blue-accent);
+  background: var(--blue-soft);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+
+.invite-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.25rem;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.invite-subtitle {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.35rem;
+  color: var(--pink-accent);
+  margin-bottom: 1rem;
+}
+
+.invite-note {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  margin-bottom: 1.8rem;
+}
+
+/* ==========================================
+   BUTTONS & BADGES
+   ========================================== */
+.primary-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #ec4899 0%, #38bdf8 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(236, 72, 153, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.primary-pill-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(2, 132, 199, 0.28);
+}
+
+.secondary-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: #ffffff;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--pink-medium);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.secondary-pill-btn:hover {
+  background: var(--pink-soft);
+  border-color: var(--pink-accent);
+  transform: translateY(-2px);
+}
+
+.soft-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--pink-soft), var(--blue-soft));
+  color: var(--pink-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+  border: 1px solid rgba(236, 72, 153, 0.2);
+}
+
+/* ==========================================
+   MAIN CONTENT & STICKY TOP NAV
+   ========================================== */
+.content-hidden {
+  display: none;
+}
+
+.top-nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 2.5rem;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--pink-accent);
+}
+
+.audio-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, var(--pink-soft), var(--blue-soft));
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(2, 132, 199, 0.2);
+}
+
+.track-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  max-width: 145px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon-toggle-btn {
+  background: #ffffff;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.icon-toggle-btn:hover {
+  transform: scale(1.1);
+}
+
+/* ==========================================
+   SCROLL REVEAL ANIMATION
+   ========================================== */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================
+   1. ASYMMETRICAL SPLIT HERO SPOTLIGHT
+   ========================================== */
+.hero-split-section {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 3rem;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.editorial-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.gradient-accent {
+  background: linear-gradient(120deg, #db2777 0%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-lead {
+  font-size: 1.12rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  max-width: 540px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.scroll-cue {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.scroll-line {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--pink-accent), var(--blue-accent));
+  border-radius: 2px;
+  animation: pulseLine 1.8s infinite ease-in-out;
+}
+
+@keyframes pulseLine {
+  0%, 100% { transform: scaleX(0.7); opacity: 0.6; }
+  50% { transform: scaleX(1.1); opacity: 1; }
+}
+
+.hero-media-col {
+  position: relative;
+}
+
+.portrait-frame-main {
+  position: relative;
+  border-radius: 32px;
+  padding: 12px;
+  background: linear-gradient(135deg, #fbcfe8 0%, #bae6fd 100%);
+  box-shadow: var(--shadow-soft);
+}
+
+.portrait-frame-main img {
+  width: 100%;
+  height: 490px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 22px;
+  display: block;
+}
+
+.floating-caption-card {
+  position: absolute;
+  bottom: -18px;
+  left: 24px;
+  right: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  padding: 1rem 1.4rem;
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.caption-year {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--pink-accent);
+}
+
+.floating-caption-card p {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--text-primary);
+}
+
+/* ==========================================
+   SHARED SECTION CONTAINERS
+   ========================================== */
+.section-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.section-center-header {
+  text-align: center;
+  margin-bottom: 2.75rem;
+}
+
+.section-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.45rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.section-sub {
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+}
+
+/* ==========================================
+   2. HEARTFELT BIRTHDAY LETTER CARD
+   ========================================== */
+.letter-paper-card {
+  background: var(--surface-solid);
+  border-radius: 30px;
+  padding: 3.25rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.letter-paper-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #f472b6, #38bdf8, #f472b6);
+}
+
+.letter-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.kampala-postmark {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--blue-accent);
+  background: var(--blue-soft);
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px dashed var(--blue-accent);
+}
+
+.letter-body-text {
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+  line-height: 1.85;
+}
+
+.letter-body-text p {
+  margin-bottom: 1.35rem;
+}
+
+.salutation {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--pink-accent);
+}
+
+.letter-signoff {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.letter-signoff p {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.signature-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.6rem;
+  color: var(--blue-accent);
+}
+
+/* ==========================================
+   3. FOUR PILLARS BENTO GRID
+   ========================================== */
+.pillars-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.bento-card {
+  padding: 2rem 1.75rem;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.pink-tint {
+  border-top: 4px solid var(--pink-accent);
+  background: linear-gradient(180deg, #fff5f9 0%, #ffffff 45%);
+}
+
+.blue-tint {
+  border-top: 4px solid var(--blue-accent);
+  background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 45%);
+}
+
+.bento-icon {
+  font-size: 2.3rem;
+  margin-bottom: 1rem;
+}
+
+.bento-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem;
+}
+
+.bento-card p {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================
+   4. MUTED CINEMA SHOWCASE (4 VIDEOS)
+   ========================================== */
+.video-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.75rem;
+}
+
+.video-card {
+  background: #ffffff;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.video-wrapper {
+  background: #0f172a;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.silent-tribute-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-meta {
+  padding: 1.25rem 1.4rem;
+}
+
+.video-meta h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.18rem;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.video-meta p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================
+   5. CURATED PORTRAIT & FAMILY GALLERY
+   ========================================== */
+.gallery-group-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem;
+  color: var(--text-primary);
+  margin: 2.25rem 0 1.25rem;
+  padding-left: 0.85rem;
+  border-left: 4px solid var(--pink-accent);
+}
+
+.masonry-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 1.5rem;
+}
+
+.photo-tile {
+  background: #ffffff;
+  padding: 10px 10px 14px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(241, 245, 249, 0.95);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photo-tile:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: var(--shadow-hover);
+}
+
+.photo-tile img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 14px;
+  display: block;
+}
+
+.photo-tile figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================
+   6. BOUQUET, CAKE & COUNTDOWN FINALE
+   ========================================== */
+.finale-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.bouquet-card,
+.cake-card {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-blue);
+}
+
+.bouquet-card h3,
+.cake-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem;
+  color: var(--text-primary);
+  margin-bottom: 0.85rem;
+}
+
+.floral-icons {
+  font-size: 2.75rem;
+  margin: 1rem 0;
+  letter-spacing: 6px;
+}
+
+.bouquet-card p {
+  color: var(--text-secondary);
+  margin-bottom: 1.6rem;
+  font-size: 0.98rem;
+}
+
+/* Pastel Birthday Cake */
+.pastel-cake {
+  width: 190px;
+  margin: 1.75rem auto 1.25rem;
+  cursor: pointer;
+}
+
+.pastel-candle {
+  width: 12px;
+  height: 36px;
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+  margin: 0 auto;
+  border-radius: 4px;
+  position: relative;
+}
+
+.pastel-flame {
+  width: 16px;
+  height: 24px;
+  background: radial-gradient(circle, #fef08a 20%, #f97316 90%);
+  border-radius: 50% 50% 25% 25%;
+  position: absolute;
+  top: -24px;
+  left: -2px;
+  box-shadow: 0 0 14px #facc15, 0 0 24px #fb923c;
+  animation: gentleFlicker 0.25s infinite alternate;
+}
+
+@keyframes gentleFlicker {
+  0% { transform: scale(1) rotate(-2deg); }
+  100% { transform: scale(1.12) rotate(2deg); }
+}
+
+.pastel-flame.out {
+  display: none;
+}
+
+.cake-layer {
+  margin: 0 auto;
+  border-radius: 12px 12px 4px 4px;
+  border-bottom: 4px solid #ffffff;
+}
+
+.top-layer {
+  width: 125px;
+  height: 46px;
+  background: linear-gradient(135deg, #f9a8d4, #f472b6);
+}
+
+.bottom-layer {
+  width: 180px;
+  height: 58px;
+  background: linear-gradient(135deg, #bae6fd, #38bdf8);
+}
+
+.cake-hint {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--pink-accent);
+}
+
+/* Countdown Banner */
+.countdown-banner {
+  background: linear-gradient(135deg, #fce7f3 0%, #e0f2fe 100%);
+  border-radius: 28px;
+  padding: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  border: 1.5px solid #ffffff;
+  box-shadow: var(--shadow-soft);
+}
+
+.countdown-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.countdown-info p {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+.countdown-boxes {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cd-box {
+  background: #ffffff;
+  padding: 1rem 1.35rem;
+  border-radius: 18px;
+  text-align: center;
+  min-width: 82px;
+  box-shadow: 0 8px 20px rgba(148, 163, 184, 0.14);
+}
+
+.cd-box span {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #db2777, #0284c7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cd-box small {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+.editorial-footer {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  border-top: 1px solid rgba(226, 232, 240, 0.85);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================== */
+@media (max-width: 900px) {
+  .hero-split-section {
+    grid-template-columns: 1fr;
+    padding-top: 2.5rem;
+  }
+
+  .editorial-title {
+    font-size: 2.65rem;
+  }
+
+  .portrait-frame-main img {
+    height: 410px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .top-nav-bar {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .letter-paper-card {
+    padding: 2rem 1.4rem;
+  }
+
+  .editorial-title {
+    font-size: 2.2rem;
+  }
+
+  .section-heading {
+    font-size: 1.95rem;
+  }
+
+  .countdown-banner {
+    padding: 1.75rem;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .countdown-boxes {
+    justify-content: center;
+  }
+}

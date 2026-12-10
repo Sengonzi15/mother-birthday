@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Mummy! | Margaret Naggujja</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Unified Audio Engine for 3-Song Root Playlist -->
+  <audio id="bg-music" preload="auto"></audio>
+
+  <!-- Ambient FX Canvases -->
+  <canvas id="sparkle-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ELEGANT FLOATING INVITATION GATEWAY -->
+  <div id="welcome-overlay" class="welcome-overlay">
+    <div class="envelope-card">
+      <div class="envelope-seal">💐</div>
+      <span class="invite-tag">DECEMBER 10 CELEBRATION</span>
+      <h1 class="invite-heading">For Our Dearest Mummy</h1>
+      <p class="invite-subtitle">Margaret Naggujja</p>
+      <p class="invite-note">Turn your volume up and tap below to open your birthday tribute crafted with love in Kampala.</p>
+      <button id="open-tribute-btn" class="primary-pill-btn">Open Birthday Tribute ✨</button>
+    </div>
+  </div>
+
+  <!-- MAIN EXPERIENCE -->
+  <main id="main-content" class="content-hidden">
+
+    <!-- Top Sticky Glass Navigation & Music Bar -->
+    <header class="top-nav-bar">
+      <div class="nav-brand">Queen of December 👑</div>
+      <nav class="nav-links">
+        <a href="#letter-section">Letter</a>
+        <a href="#cinema-section">Videos</a>
+        <a href="#gallery-section">Gallery</a>
+        <a href="#wishes-section">Wishes</a>
+      </nav>
+      <div class="audio-pill">
+        <span id="now-playing-label" class="track-name">Queen of December</span>
+        <button id="music-toggle-btn" class="icon-toggle-btn" aria-label="Toggle Music">⏸️</button>
+        <button id="next-track-btn" class="icon-toggle-btn" aria-label="Next Song">⏭️</button>
+      </div>
+    </header>
+
+    <!-- 1. ASYMMETRICAL SPLIT HERO SPOTLIGHT -->
+    <section class="hero-split-section reveal-on-scroll" id="hero-section">
+      <div class="hero-text-col">
+        <span class="soft-badge">HAPPY BIRTHDAY, MUMMY ❤️</span>
+        <h1 class="editorial-title">Celebrating <br><span class="gradient-accent">Margaret Naggujja</span></h1>
+        <p class="hero-lead">
+          A tribute to our anchor, our counselor, and the strongest woman we know. Today we celebrate your grace, your tireless love, and every life you uplift.
+        </p>
+        <div class="hero-actions">
+          <a href="#letter-section" class="primary-pill-btn">Read Davies' Note 💌</a>
+          <a href="#cinema-section" class="secondary-pill-btn">Watch Tributes 🎬</a>
+        </div>
+        <div class="scroll-cue">
+          <span>Scroll gently to explore</span>
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+
+      <div class="hero-media-col">
+        <div class="portrait-frame-main">
+          <img src="./assets/powerful_business_mom.png" alt="Margaret Naggujja" />
+          <div class="floating-caption-card">
+            <span class="caption-year">Queen of the Tenth</span>
+            <p>Grace, Strength & Quiet Wisdom</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HEARTFELT BIRTHDAY LETTER FROM DAVIES -->
+    <section class="section-container reveal-on-scroll" id="letter-section">
+      <div class="letter-paper-card">
+        <div class="letter-header-row">
+          <div>
+            <span class="soft-badge">A PERSONAL MESSAGE</span>
+            <h2 class="section-heading">Words From My Heart</h2>
+          </div>
+          <div class="kampala-postmark">KAMPALA • DEC 10</div>
+        </div>
+
+        <div class="letter-body-text">
+          <p class="salutation">Happy Birthday, Mummy❤️❤️!</p>
+
+          <p>Today, on your special day, I want to pause and tell you just how deeply I love, value, and cherish you. Words will never be enough to capture what you mean to me, because everything I am and everything I am striving to become is built on the foundation of your love and sacrifice.</p>
+
+          <p>You have always put the four of us before yourself, working tirelessly and giving up so much just to make sure we have every chance to succeed. I hear every single lesson you teach us, even during the moments you think we might not be listening. Your constant guidance on discovering our talents, working hard, and staying united as Denise, Diana, Dominic, and I is the compass that keeps us grounded. Every time I push myself forward, I carry your words in my heart, determined to work hard and make you proud so that none of your sacrifices will ever be in vain.</p>
+
+          <p>Thank you for your endless patience, your cheerful spirit, and the quiet strength you show every single day. You have always been loved, you are loved beyond measure today, and you will always be cherished for the rest of our lives.</p>
+
+          <p>I pray that God blesses you with good health, boundless joy, and peace of mind. May you blow out hundreds more candles and continue to age like fine wine, surrounded by the love of the family you built so selflessly.</p>
+
+          <p>I love you so much, Mummy. Happy Birthday!</p>
+
+          <div class="letter-signoff">
+            <p>With all my love,</p>
+            <span class="signature-script">Davies</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FOUR PILLARS OF MUM'S GRACE -->
+    <section class="section-container reveal-on-scroll" id="pillars-section">
+      <div class="section-center-header">
+        <span class="soft-badge">WHAT MAKES YOU EXTRAORDINARY</span>
+        <h2 class="section-heading">The Pillars of Our Home</h2>
+      </div>
+
+      <div class="pillars-bento-grid">
+        <div class="bento-card pink-tint">
+          <div class="bento-icon">🌸</div>
+          <h3>Selfless Sacrifice</h3>
+          <p>Always placing Denise, Diana, Dominic, and Davies first so we have every opportunity to thrive.</p>
+        </div>
+        <div class="bento-card blue-tint">
+          <div class="bento-icon">🧭</div>
+          <h3>Guiding Compass</h3>
+          <p>Teaching us to discover our talents, work with integrity, and remain united through every season.</p>
+        </div>
+        <div class="bento-card blue-tint">
+          <div class="bento-icon">☀️</div>
+          <h3>Cheerful Spirit</h3>
+          <p>Bringing warmth, patience, and laughter into every room you step into across Kampala and beyond.</p>
+        </div>
+        <div class="bento-card pink-tint">
+          <div class="bento-icon">👑</div>
+          <h3>Quiet Strength</h3>
+          <p>Leading with poise, dignity, and unwavering resilience in your family, profession, and community.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MUTED CINEMA SHOWCASE (4 VIDEOS WITH COVER POSTERS) -->
+    <section class="section-container reveal-on-scroll" id="cinema-section">
+      <div class="section-center-header">
+        <span class="soft-badge">MOTION TRIBUTES</span>
+        <h2 class="section-heading">Moments in Motion</h2>
+        <p class="section-sub">Your birthday soundtrack continues smoothly while you watch each clip.</p>
+      </div>
+
+      <div class="video-showcase-grid">
+        <div class="video-card featured-video">
+          <div class="video-wrapper">
+            <video class="silent-tribute-video" controls muted playsinline poster="./assets/powerful_business_mom.png">
+              <source src="./assets/mom_ai_generated_vid.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-meta">
+            <h3>Bold, Confident & Radiant</h3>
+            <p>A special visual tribute celebrating your timeless grace.</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-wrapper">
+            <video class="silent-tribute-video" controls muted playsinline poster="./assets/mum_celebrates.jpg">
+              <source src="./Queen_of_December.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-meta">
+            <h3>Queen of December</h3>
+            <p>Celebrating the bright light you bring to this season.</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-wrapper">
+            <video class="silent-tribute-video" controls muted playsinline poster="./assets/traditional_mom.jpg">
+              <source src="./Queen_of_the_Tenth.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-meta">
+            <h3>Queen of the Tenth</h3>
+            <p>Honoring December 10th and the legacy you lead.</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-wrapper">
+            <video class="silent-tribute-video" controls muted playsinline poster="./assets/mom.jpg">
+              <source src="./Wooden_Kitchen_Floor.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-meta">
+            <h3>Heart of the Home</h3>
+            <p>Warmth, wisdom, and cherished memories built together.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CURATED PORTRAIT & FAMILY GALLERY -->
+    <section class="section-container reveal-on-scroll" id="gallery-section">
+      <div class="section-center-header">
+        <span class="soft-badge">MEMORY ARCHIVE</span>
+        <h2 class="section-heading">Portraits & Family Treasures</h2>
+      </div>
+
+      <!-- Solo Portraits Row -->
+      <h3 class="gallery-group-title">Elegance & Grace</h3>
+      <div class="masonry-gallery-grid">
+        <figure class="photo-tile">
+          <img src="./assets/traditional_mom.jpg" alt="Mummy in Traditional Attire" loading="lazy" />
+          <figcaption>Cultural Elegance</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <img src="./assets/mum_celebrates.jpg" alt="Mummy Celebrating" loading="lazy" />
+          <figcaption>Joyful Moments</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <img src="./assets/traditional_mum.jpg" alt="Traditional Portrait" loading="lazy" />
+          <figcaption>Timeless Dignity</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <img src="./assets/mom.jpg" alt="Mummy Portrait" loading="lazy" />
+          <figcaption>Warmth & Poise</figcaption>
+        </figure>
+      </div>
+
+      <!-- Family & Children Row -->
+      <h3 class="gallery-group-title">The Family You Built</h3>
+      <div class="masonry-gallery-grid">
+        <figure class="photo-tile">
+          <img src="./assets/davies_dom_diana_mum.jpg" alt="Davies, Dominic, Diana and Mum" loading="lazy" />
+          <figcaption>Forever Grateful</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <img src="./assets/denise_diana_mum.jpg" alt="Denise, Diana and Mum" loading="lazy" />
+          <figcaption>Mother & Daughters</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <img src="./assets/boys_mum_happy.jpg" alt="Davies, Dominic and Mum" loading="lazy" />
+          <figcaption>Smiles With Your Boys</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <img src="./assets/diana_davies_dom_mum.jpg" alt="Diana, Davies, Dominic and Mum" loading="lazy" />
+          <figcaption>United by Your Love</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <img src="./assets/davies_n_mum.JPG" alt="Davies and Mum" loading="lazy" />
+          <figcaption>Cherished Bond</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <img src="./assets/mum_n_davies.jpg" alt="Mum and Davies" loading="lazy" />
+          <figcaption>Walking in Your Wisdom</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <img src="./assets/davies_dom_mum_happy.jpg" alt="Davies, Dominic and Mum Happy" loading="lazy" />
+          <figcaption>Pure Family Joy</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <img src="./assets/IMG-20241004-WA0013.jpg" alt="Family Memory" loading="lazy" />
+          <figcaption>Precious Memories</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. BOUQUET, CHOCOLATES, CAKE & NEXT BIRTHDAY COUNTDOWN -->
+    <section class="section-container reveal-on-scroll" id="wishes-section">
+      <div class="finale-dual-grid">
+        
+        <!-- Flowers & Treats Card -->
+        <div class="bouquet-card">
+          <span class="soft-badge">FOR YOU TODAY</span>
+          <h3>Fresh Blooms & Sweet Wishes</h3>
+          <div class="floral-icons">🌷 🌸 💐 🍫</div>
+          <p>
+            A bouquet of pink roses and sky-blue hydrangeas for the woman who fills our lives with beauty, paired with sweet wishes for health, peace, and prosperity.
+          </p>
+          <button id="shower-petals-btn" class="secondary-pill-btn">Send Extra Confetti Shower 🎉</button>
+        </div>
+
+        <!-- Interactive Birthday Cake -->
+        <div class="cake-card">
+          <span class="soft-badge">MAKE A WISH</span>
+          <h3>Blow Out Your Candle, Mummy</h3>
+          <div class="pastel-cake" id="candle-trigger" title="Tap to blow out the candle">
+            <div class="pastel-candle">
+              <div class="pastel-flame" id="flame"></div>
+            </div>
+            <div class="cake-layer top-layer"></div>
+            <div class="cake-layer bottom-layer"></div>
+          </div>
+          <p id="cake-status-text" class="cake-hint">Tap the candle flame to make your birthday wish</p>
+        </div>
+
+      </div>
+
+      <!-- Countdown Banner -->
+      <div class="countdown-banner">
+        <div class="countdown-info">
+          <span class="soft-badge">LOOKING AHEAD</span>
+          <h3>Countdown to December 10, 2027</h3>
+          <p>Counting every blessed day until we celebrate you all over again.</p>
+        </div>
+        <div class="countdown-boxes">
+          <div class="cd-box"><span id="days">00</span><small>Days</small></div>
+          <div class="cd-box"><span id="hours">00</span><small>Hours</small></div>
+          <div class="cd-box"><span id="minutes">00</span><small>Mins</small></div>
+          <div class="cd-box"><span id="seconds">00</span><small>Secs</small></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="editorial-footer">
+      <p>Crafted with love in Kampala by <strong>Davies Marvin Sengonzi</strong> for <strong>Margaret Naggujja</strong> • December 10</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
